@@ -1,8 +1,8 @@
 # ExcelJS
 
-> **exceljs7** is an independent fork of [ExcelJS](https://github.com/exceljs/exceljs), maintained at [L007Final/exceljs7](https://github.com/L007Final/exceljs7).
+> This repository, [L007Final/exceljs7](https://github.com/L007Final/exceljs7), is an independent fork of [ExcelJS](https://github.com/exceljs/exceljs).
 > It is not affiliated with or endorsed by the ExcelJS maintainers.
-> The API and the browser bundle names stay compatible with ExcelJS 4.4.0, so the documentation below still applies.
+> The package keeps the name `exceljs`, and the API and the browser bundle names stay compatible with ExcelJS 4.4.0, so the documentation below still applies.
 > This fork requires Node.js 16 or later and is not published to npm.
 
 [![Build Status](https://github.com/exceljs/exceljs/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/exceljs/exceljs/actions/workflows/tests.yml)
