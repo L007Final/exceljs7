@@ -134,7 +134,7 @@ module.exports = function(grunt) {
 
     jasmine: {
       options: {
-        version: '3.8.0',
+        version: '4.6.1',
         noSandbox: true,
       },
       dev: {
