@@ -8,12 +8,36 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: chrysanthos/simple-asset-size-reporter@1.0.2
+      - uses: actions/setup-node@v4
         with:
-          repo-token: "${{ secrets.GITHUB_TOKEN }}"
-          files: '["dist/*.js"]'
-          with-same: "false"
-          build-assets: "npm run install-build"
+          node-version: 20
+      - name: Measure the base branch
+        run: |
+          git checkout --quiet "$BASE_SHA"
+          npm install --no-audit --no-fund
+          npm run build
+          wc -c dist/*.js | awk '$2 != "total" { print $2, $1 }' | sort > "$RUNNER_TEMP/base-sizes.txt"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUPPETEER_SKIP_DOWNLOAD: true
+      - name: Measure the pull request
+        run: |
+          git checkout --quiet "$HEAD_SHA"
+          npm run clean
+          npm install --no-audit --no-fund
+          npm run build
+          wc -c dist/*.js | awk '$2 != "total" { print $2, $1 }' | sort > "$RUNNER_TEMP/head-sizes.txt"
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUPPETEER_SKIP_DOWNLOAD: true
+      - name: Report the size change
+        run: |
+          {
+            echo '| File | Base (bytes) | Pull request (bytes) | Change |'
+            echo '| --- | ---: | ---: | ---: |'
+            join -a 2 -e 0 -o 0,1.2,2.2 "$RUNNER_TEMP/base-sizes.txt" "$RUNNER_TEMP/head-sizes.txt" |
+              awk '{ printf "| %s | %d | %d | %+d |\n", $1, $2, $3, $3 - $2 }'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
