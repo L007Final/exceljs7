@@ -4,8 +4,10 @@
 > It is not affiliated with or endorsed by the ExcelJS maintainers.
 > The package keeps the name `exceljs`, and the API and the browser bundle names stay compatible with ExcelJS 4.4.0, so the documentation below still applies.
 > This fork requires Node.js 16 or later and is not published to npm.
+> `npm install exceljs` installs the upstream package, so build a tarball with `npm run build` and `npm pack`, then install that file, for example `npm install ./exceljs-4.4.0.tgz`.
+> Installing straight from the GitHub repository does not include the browser bundles in `dist/`.
 
-[![Build Status](https://github.com/exceljs/exceljs/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/exceljs/exceljs/actions/workflows/tests.yml)
+[![Build Status](https://github.com/L007Final/exceljs7/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/L007Final/exceljs7/actions/workflows/tests.yml)
 
 Read, manipulate and write spreadsheet data and styles to XLSX and JSON.
 
