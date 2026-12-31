@@ -50,6 +50,7 @@ module.exports = function(grunt) {
             },
           ],
         ],
+        ignore: ['vm'],
         browserifyOptions: {
           // enable source map for browserify
           debug: true,
